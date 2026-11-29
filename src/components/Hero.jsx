@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { FiArrowDownRight, FiGithub, FiLinkedin, FiDownload } from "react-icons/fi";
 import { profile, contact } from "../data";
+import Magnetic from "./Magnetic";
 
 const container = {
   hidden: {},
@@ -17,8 +18,7 @@ const word = {
   hidden: { opacity: 0, y: "60%", rotate: 6 },
   show: { opacity: 1, y: 0, rotate: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } },
 };
-
-const float = ["React", "Next.js", "Supabase", "Tailwind", "Chakra UI", "Razorpay"];
+const float = ["React", "Next.js", "Supabase", "Tailwind", "Razorpay"];
 
 export default function Hero() {
   const greeting = "Hi, I'm".split(" ");
@@ -27,7 +27,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen items-center overflow-hidden"
+      className="relative flex items-center overflow-hidden pb-8 pt-32 sm:pb-10 sm:pt-40"
     >
       <motion.div
         variants={container}
@@ -46,7 +46,7 @@ export default function Hero() {
                     src={profile.photo}
                     alt={profile.name}
                     onError={() => setImgOk(false)}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover object-top"
                   />
                 ) : (
                   <span className="grid h-full w-full place-items-center font-display text-3xl font-bold text-gradient">
@@ -84,7 +84,7 @@ export default function Hero() {
               </span>
             </span>
             <motion.span variants={item} className="mt-1 block">
-              {profile.role}.
+              {profile.role}<span className="text-[var(--accent)]">.</span>
             </motion.span>
           </h1>
 
@@ -96,23 +96,26 @@ export default function Hero() {
           </motion.p>
 
           <motion.div variants={item} className="mt-9 flex flex-wrap items-center gap-4">
-            <a
-              href="#projects"
-              className="group inline-flex items-center gap-2 rounded-full bg-[var(--text)] px-6 py-3 font-semibold text-[var(--bg)] transition-transform hover:scale-105"
-            >
-              View my work
-              <FiArrowDownRight className="transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
-            </a>
-            <a
-              href="#contact"
-              className="rounded-full border border-[var(--line-strong)] px-6 py-3 font-semibold transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-            >
-              Get in touch
-            </a>
+            <Magnetic>
+              <a
+                href="#projects"
+                className="btn-shine group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-[var(--text)] px-6 py-3 font-semibold text-[var(--bg)] transition-transform hover:scale-105"
+              >
+                View my work
+                <FiArrowDownRight className="transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+              </a>
+            </Magnetic>
+            <Magnetic>
+              <a
+                href="#contact"
+                className="inline-block rounded-full border border-[var(--line-strong)] px-6 py-3 font-semibold transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              >
+                Get in touch
+              </a>
+            </Magnetic>
             <a
               href={profile.resumeUrl}
-              target="_blank"
-              rel="noreferrer"
+              download="Krishna_R_Resume.pdf"
               className="group inline-flex items-center gap-2 rounded-full border border-[var(--line-strong)] px-6 py-3 font-semibold transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
               <FiDownload className="transition-transform group-hover:translate-y-0.5" />
@@ -123,23 +126,24 @@ export default function Hero() {
                 { icon: <FiGithub />, href: contact.github, label: "GitHub" },
                 { icon: <FiLinkedin />, href: contact.linkedin, label: "LinkedIn" },
               ].map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={s.label}
-                  className="rounded-full border border-[var(--line)] p-3 text-lg transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                >
-                  {s.icon}
-                </a>
+                <Magnetic key={s.label} strength={0.5}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={s.label}
+                    className="block rounded-full border border-[var(--line)] p-3 text-lg transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                  >
+                    {s.icon}
+                  </a>
+                </Magnetic>
               ))}
             </div>
           </motion.div>
         </div>
 
         {/* floating glass orb with rotating tech chips */}
-        <motion.div variants={item} className="relative hidden h-80 lg:block">
+        <motion.div variants={item} className="relative -top-12 hidden h-80 lg:block">
           <div className="animate-float absolute inset-0 grid place-items-center">
             <div className="relative grid h-56 w-56 place-items-center overflow-hidden rounded-full border border-[var(--line)] bg-[var(--surface)] backdrop-blur-xl">
               {/* gradient ring glow */}
@@ -150,7 +154,7 @@ export default function Hero() {
                     src={profile.photo}
                     alt={profile.name}
                     onError={() => setImgOk(false)}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover object-top"
                   />
                 ) : (
                   <span className="grid h-full w-full place-items-center font-display text-6xl font-bold text-gradient">
@@ -184,17 +188,6 @@ export default function Hero() {
           })}
         </motion.div>
       </motion.div>
-
-      {/* scroll cue */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-xs uppercase tracking-[0.3em] text-[var(--muted)]">
-        <motion.span
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 1.8, repeat: Infinity }}
-          className="block"
-        >
-          Scroll
-        </motion.span>
-      </div>
     </section>
   );
 }

@@ -1,18 +1,21 @@
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
 import Section from "./Section";
 import Reveal from "./Reveal";
 import { experience } from "../data";
 
 export default function Experience() {
+  const listRef = useRef(null);
+  const { scrollYProgress } = useScroll({ target: listRef, offset: ["start 75%", "end 60%"] });
+  const lineScale = useSpring(scrollYProgress, { stiffness: 100, damping: 25 });
+
   return (
     <Section id="experience" eyebrow="Experience" title="Where I've worked">
-      <div className="relative pl-8">
-        {/* animated growing line */}
+      <div ref={listRef} className="relative pl-8">
+        {/* faint track + scroll-linked fill */}
+        <span className="absolute left-0 top-0 h-full w-px bg-[var(--line)]" />
         <motion.span
-          initial={{ scaleY: 0 }}
-          whileInView={{ scaleY: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1, ease: "easeOut" }}
+          style={{ scaleY: lineScale }}
           className="absolute left-0 top-0 h-full w-px origin-top bg-gradient-to-b from-[var(--accent)] to-[var(--accent-2)]"
         />
         {experience.map((job, i) => (
@@ -22,7 +25,11 @@ export default function Experience() {
               <span className="h-2.5 w-2.5 rounded-full bg-[var(--accent)]" />
             </span>
 
-            <div className="card rounded-2xl p-6 shadow-[var(--card-shadow)]">
+            <motion.div
+              whileHover={{ x: 6 }}
+              transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              className="card glow-border rounded-2xl p-6 shadow-[var(--card-shadow)]"
+            >
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="font-display text-xl font-semibold">{job.role}</h3>
                 <span className="rounded-full border border-[var(--line)] px-3 py-1 text-xs text-[var(--muted)]">
@@ -39,7 +46,7 @@ export default function Experience() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </motion.div>
           </Reveal>
         ))}
       </div>

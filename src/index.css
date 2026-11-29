@@ -21,21 +21,22 @@
   --card-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.7);
 }
 
+/* warm "paper & ink" light theme */
 [data-theme="light"] {
   color-scheme: light;
-  --bg: #f4f5fb;
-  --bg-soft: #ffffff;
-  --surface: rgba(10, 12, 40, 0.03);
-  --surface-solid: #ffffff;
-  --line: rgba(10, 12, 40, 0.1);
-  --line-strong: rgba(10, 12, 40, 0.2);
-  --text: #0c0e22;
-  --muted: #5a607e;
-  --accent: #6d33ff;
-  --accent-2: #00b39a;
-  --glow: rgba(109, 51, 255, 0.22);
-  --glow-2: rgba(0, 179, 154, 0.16);
-  --card-shadow: 0 24px 60px -28px rgba(40, 30, 90, 0.25);
+  --bg: #f6f1e9;
+  --bg-soft: #fffcf7;
+  --surface: rgba(255, 252, 247, 0.7);
+  --surface-solid: #fffcf7;
+  --line: rgba(60, 42, 24, 0.12);
+  --line-strong: rgba(60, 42, 24, 0.24);
+  --text: #1f1a15;
+  --muted: #6b6157;
+  --accent: #c2410c;
+  --accent-2: #0f766e;
+  --glow: rgba(194, 65, 12, 0.18);
+  --glow-2: rgba(15, 118, 110, 0.14);
+  --card-shadow: 0 20px 50px -28px rgba(80, 50, 20, 0.28);
 }
 
 * {
@@ -186,6 +187,64 @@ body {
   animation: meshMove 22s ease-in-out infinite, hueShift 26s linear infinite;
 }
 
+/* ---------- rotating gradient border on hover ---------- */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes spinAngle {
+  to { --angle: 360deg; }
+}
+.glow-border {
+  position: relative;
+}
+.glow-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from var(--angle), transparent 0 55%, var(--accent), var(--accent-2), transparent 95%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  animation: spinAngle 4s linear infinite;
+  pointer-events: none;
+}
+.glow-border:hover::before {
+  opacity: 1;
+}
+
+/* ---------- light sweep across primary buttons ---------- */
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+  pointer-events: none;
+}
+.btn-shine:hover::after {
+  transform: translateX(120%);
+}
+
+/* light theme: soft, steady wash instead of a hue-cycling glow */
+[data-theme="light"] .mesh {
+  opacity: 0.14 !important;
+  animation: meshMove 22s ease-in-out infinite;
+}
+[data-theme="light"] .grid-bg {
+  opacity: 0.5;
+}
+[data-theme="light"] .cursor-glow {
+  mix-blend-mode: multiply;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-blob, .animate-float, .animate-marquee, .shimmer, .mesh { animation: none; }
+  .animate-blob, .animate-float, .animate-marquee, .shimmer, .mesh, .glow-border::before { animation: none; }
 }

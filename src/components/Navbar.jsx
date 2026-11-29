@@ -15,6 +15,18 @@ const links = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("");
+
+  // track which section is in the middle of the viewport
+  useEffect(() => {
+    const els = links.map((l) => document.querySelector(l.href)).filter(Boolean);
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(`#${e.target.id}`)),
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -42,15 +54,23 @@ export default function Navbar() {
           <span className="text-[var(--accent)]">.</span>
         </a>
 
-        <ul className="hidden items-center gap-8 md:flex">
+        <ul className="hidden items-center gap-2 md:flex">
           {links.map((l) => (
             <li key={l.href}>
               <a
                 href={l.href}
-                className="group relative text-sm text-[var(--muted)] transition-colors hover:text-[var(--text)]"
+                className={`relative isolate block rounded-full px-4 py-1.5 text-sm transition-colors hover:text-[var(--text)] ${
+                  active === l.href ? "text-[var(--text)]" : "text-[var(--muted)]"
+                }`}
               >
+                {active === l.href && (
+                  <motion.span
+                    layoutId="nav-pill"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    className="absolute inset-0 -z-10 rounded-full border border-[var(--line)] bg-[var(--surface)]"
+                  />
+                )}
                 {l.label}
-                <span className="absolute -bottom-1 left-0 h-px w-0 bg-[var(--accent)] transition-all duration-300 group-hover:w-full" />
               </a>
             </li>
           ))}

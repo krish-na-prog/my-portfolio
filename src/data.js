@@ -1,60 +1,62 @@
 // ============================================================
 //  EDIT YOUR CONTENT HERE
-//  Items marked "TODO" need your real details.
 // ============================================================
 
 export const profile = {
   name: "Krishna R",
-  role: "Frontend Developer",
-  tagline: "I build fast, accessible, and beautifully animated web interfaces.",
-  // TODO: confirm your years of experience
-  yearsExperience: "1",
-  location: "Bangalore, India",
-  resumeUrl: "/resume.pdf", // drop your resume.pdf in /public
-  // TODO: replace with your real photo.
-  // Drop an image in the /public folder (e.g. profile.jpg) and set this to "/profile.jpg".
-  photo: "/profile.svg",
+  role: "Senior Developer",
+  tagline:
+    "I design and build clean, responsive websites and user interfaces for the electrical and energy technology industry.",
+  yearsExperience: "1+",
+  location: "Bengaluru, India",
+  resumeUrl: "/resume.pdf",
+  photo: "/profile.png",
 };
 
 export const about = {
   intro: [
-    "I'm a frontend developer focused on crafting responsive, high-performance web applications with React and Next.js.",
-    "I work end-to-end across the UI layer — design systems, reusable components, REST/Supabase integration, authentication flows, and performance tuning.",
-    "I've built inventory and subscription platforms, real-time monitoring dashboards, and GST-compliant invoicing tools.",
+    "I'm a senior developer with a BCA degree and hands-on experience designing and building user interfaces and complete websites for the electrical and energy technology industry.",
+    "I turn business requirements into clean, responsive and user-friendly web experiences — from the first layout to the final deployed site.",
+    "I'm comfortable owning a project end to end, working with cross-functional teams, and delivering work that is reliable, easy to maintain and aligned with the needs of the audience it serves.",
   ],
   highlights: [
-    { value: "1", label: "Year of experience" },
-    { value: "4", label: "Projects shipped" },
+    { value: "1+", label: "Year of experience" },
+    { value: "7", label: "Projects shipped" },
     { value: "15+", label: "Reusable components" },
   ],
 };
 
 export const skills = [
   {
-    title: "Frontend",
-    items: ["React.js", "Next.js", "JavaScript (ES6+)", "HTML5", "CSS3", "Responsive Design"],
+    title: "Front End",
+    items: ["HTML", "CSS", "JavaScript", "React.js", "Next.js", "Material UI", "Tailwind CSS"],
   },
   {
-    title: "UI Libraries",
-    items: ["Material UI (MUI)", "Chakra UI", "Tailwind CSS"],
+    title: "Back End & Tools",
+    items: ["PostgreSQL", "Supabase", "Razorpay", "Axios", "Git"],
   },
   {
-    title: "Backend & Tools",
-    items: ["Supabase", "PostgreSQL", "REST APIs", "Razorpay", "Axios", "Git"],
+    title: "Web Development",
+    items: [
+      "Website design & development",
+      "Responsive design",
+      "UI/UX implementation",
+      "Component-based UI",
+      "Cross-browser & cross-device testing",
+      "Performance-minded development",
+    ],
   },
 ];
 
 export const experience = [
   {
-    role: "React Developer",
-    company: "Skylights Energy · Bangalore",
-    duration: "2025 – Present", // TODO: confirm exact start month
+    role: "Senior Developer",
+    company: "Skylights Energy · Bengaluru, India",
+    duration: "July 2025 – Present",
     points: [
-      "Built and shipped the Switchonomy platform end-to-end — landing page, UI, and core features — with React, Supabase, and Tailwind CSS.",
-      "Developed a real-time gateway monitoring dashboard with live status tracking and remote restart actions using React, Chakra UI, and Axios.",
-      "Integrated Razorpay payments and Supabase/PostgreSQL backends, including authentication and protected-route flows.",
-      "Built responsive, mobile-first marketing landing pages (e.g. Stellar Panels) with a focus on performance.",
-      "Created a library of reusable, accessible UI components shared across multiple products.",
+      "Work across web design and development for an electrical and energy technology ecosystem company serving panel builders, electrical contractors, and facility and plant managers.",
+      "Handle the full development lifecycle — requirement understanding, page planning, UI design, implementation, testing, debugging and deployment.",
+      "Coordinate with team members and stakeholders to keep the work aligned with business goals.",
     ],
   },
   {
@@ -71,16 +73,61 @@ export const experience = [
 
 export const projects = [
   {
-    name: "Switchonomy",
-    summary: "Built the landing page, UI, and core functionalities for the Switchonomy platform.",
+    name: "Skylights Energy Website",
+    subtitle: "Complete company website, designed and developed independently",
+    summary:
+      "Designed and built the entire Skylights Energy website from scratch, with a clear structure and navigation so visitors such as panel builders can quickly find the products, solutions and information relevant to them.",
     points: [
-      "Designed and developed the landing page",
-      "Built the user interface and core functionalities",
-      "Created reusable, responsive components",
-      "Integrated Supabase for data and backend logic",
+      "Planned the site structure, page layouts and content flow to present the company's electrical and energy technology offerings clearly",
+      "Developed fully responsive pages that work across desktop, tablet and mobile",
+      "Implemented a consistent visual design, reusable components and maintainable code",
+      "Focused on usability, readable content, fast page loading and polished brand presentation",
     ],
-    tech: ["React", "Supabase", "PostgreSQL", "Tailwind CSS"],
+    tech: ["React", "Responsive Design", "UI/UX"],
+    link: "https://skylightsenergy.in",
+    repo: "",
+  },
+  {
+    name: "Switchonomy",
+    subtitle: "UI development for an electrical control panel estimation and engineering platform",
+    summary:
+      "A web platform where engineers and estimators lay out panels, configure components and produce priced estimates. I built interface screens that make complex engineering workflows simple, clear and efficient.",
+    points: [
+      "Developed and refined UI components and screens to present technical information in an organised, easy-to-navigate way",
+      "Integrated Razorpay for secure online payments and subscription plan purchases",
+      "Implemented payment flow handling between the frontend and backend",
+    ],
+    tech: ["React", "Supabase", "PostgreSQL", "Razorpay"],
     link: "https://www.switchonomy.com",
+    repo: "",
+  },
+  {
+    name: "Switchology",
+    subtitle: "Website design and development",
+    summary:
+      "Developed the Switchology website — a clean, professional web presence that communicates the product and brand clearly to visitors.",
+    points: [
+      "Built the website's pages and layouts with a responsive, user-friendly design",
+      "Presented product information and key messaging in a clear, well-structured way",
+      "Handled the work from implementation through testing and deployment",
+    ],
+    tech: ["React", "Responsive Design"],
+    link: "https://www.switchology.in",
+    repo: "",
+  },
+  {
+    name: "Modutec",
+    subtitle: "Frontend features and usability",
+    summary:
+      "Worked on the Modutec website, enhancing frontend usability with responsive layouts and reusable components.",
+    points: [
+      "Implemented table sorting",
+      "Built Group By functionality",
+      "Developed the General Settings UI",
+      "Improved responsive layouts and reusable components",
+    ],
+    tech: ["React", "Material UI"],
+    link: "",
     repo: "",
   },
   {
@@ -99,13 +146,9 @@ export const projects = [
   {
     name: "Gateway Management Dashboard",
     summary: "Real-time gateway monitoring dashboard with status tracking and remote actions.",
-    points: [
-      "Real-time gateway monitoring",
-      "Status tracking",
-      "Restart actions",
-    ],
-    tech: ["Chakra UI", "React", "Axios"],
-    link: "https://www.switchology.in",
+    points: ["Real-time gateway monitoring", "Status tracking", "Restart actions"],
+    tech: ["React", "Axios"],
+    link: "",
     repo: "",
   },
   {
@@ -125,7 +168,7 @@ export const projects = [
 export const education = [
   {
     degree: "Bachelor of Computer Applications (BCA)",
-    school: "Adhiparasakthi College of Arts and Science, Kalavai",
+    school: "Adhiparasakthi College of Arts and Science",
     year: "2019 – 2022",
   },
 ];

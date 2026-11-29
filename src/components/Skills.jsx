@@ -7,7 +7,7 @@ function Marquee() {
   const all = skills.flatMap((g) => g.items);
   const row = [...all, ...all];
   return (
-    <div className="relative mb-14 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
+    <div className="relative mb-10 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
       <div className="flex w-max animate-marquee gap-3">
         {row.map((s, i) => (
           <span
@@ -31,7 +31,7 @@ export default function Skills() {
           <Reveal key={group.title} delay={gi * 0.1}>
             <motion.div
               whileHover={{ y: -6 }}
-              className="card group h-full rounded-2xl p-7 shadow-[var(--card-shadow)] transition-colors hover:border-[var(--accent)]"
+              className="card glow-border group h-full rounded-2xl p-7 shadow-[var(--card-shadow)] transition-colors hover:border-[var(--accent)]"
             >
               <div className="mb-5 flex items-center gap-3">
                 <span className="grid h-9 w-9 place-items-center rounded-lg bg-[var(--accent)]/15 font-display font-bold text-[var(--accent)]">

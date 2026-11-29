@@ -37,7 +37,7 @@ function ProjectCard({ project, index }) {
         onMouseMove={onMove}
         onMouseLeave={onLeave}
         style={{ rotateX, rotateY, transformPerspective: 1000 }}
-        className="card group relative h-full overflow-hidden rounded-3xl p-8 shadow-[var(--card-shadow)] [transform-style:preserve-3d]"
+        className="card glow-border group relative h-full overflow-hidden rounded-3xl p-7 shadow-[var(--card-shadow)] [transform-style:preserve-3d]"
       >
         {/* spotlight */}
         <div
@@ -50,7 +50,12 @@ function ProjectCard({ project, index }) {
 
         <div className="relative" style={{ transform: "translateZ(40px)" }}>
           <div className="mb-5 flex items-start justify-between gap-4">
-            <h3 className="font-display text-2xl font-semibold">{project.name}</h3>
+            <div>
+              <h3 className="font-display text-2xl font-semibold">{project.name}</h3>
+              {project.subtitle && (
+                <p className="mt-1 text-sm italic text-[var(--accent)]">{project.subtitle}</p>
+              )}
+            </div>
             <div className="flex gap-2">
               {project.repo && (
                 <a
@@ -77,10 +82,10 @@ function ProjectCard({ project, index }) {
             </div>
           </div>
 
-          <p className="text-[var(--muted)]">{project.summary}</p>
+          <p className="text-sm leading-relaxed text-[var(--muted)]">{project.summary}</p>
 
-          <ul className="mt-5 grid gap-2 sm:grid-cols-2">
-            {project.points.map((pt, i) => (
+          <ul className="mt-4 grid gap-1.5">
+            {project.points.slice(0, 3).map((pt, i) => (
               <li key={i} className="flex gap-2 text-sm text-[var(--muted)]">
                 <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[var(--accent-2)]" />
                 {pt}
@@ -88,7 +93,7 @@ function ProjectCard({ project, index }) {
             ))}
           </ul>
 
-          <div className="mt-6 flex flex-wrap gap-2">
+          <div className="mt-5 flex flex-wrap gap-2">
             {project.tech.map((t) => (
               <span
                 key={t}

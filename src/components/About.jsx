@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import Section from "./Section";
 import Reveal from "./Reveal";
+import CountUp from "./CountUp";
 import { about } from "../data";
 
 export default function About() {
@@ -21,10 +22,10 @@ export default function About() {
               <motion.div
                 key={i}
                 whileHover={{ y: -5, scale: 1.02 }}
-                className="card rounded-2xl p-6 shadow-[var(--card-shadow)]"
+                className="card glow-border rounded-2xl p-6 shadow-[var(--card-shadow)]"
               >
                 <div className="font-display text-4xl font-bold text-gradient">
-                  {h.value}
+                  <CountUp value={h.value} />
                 </div>
                 <div className="mt-1 text-sm text-[var(--muted)]">{h.label}</div>
               </motion.div>

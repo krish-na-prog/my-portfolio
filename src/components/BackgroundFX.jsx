@@ -33,8 +33,9 @@ export default function BackgroundFX() {
     let raf = 0;
     const mouse = { x: -9999, y: -9999 };
 
-    const starRGB = theme === "light" ? "70, 76, 110" : "225, 228, 250";
-    const shootRGB = theme === "light" ? "109, 51, 255" : "170, 140, 255";
+    const starRGB = theme === "light" ? "120, 90, 60" : "225, 228, 250";
+    const shootRGB = theme === "light" ? "194, 65, 12" : "170, 140, 255";
+    const starAlpha = theme === "light" ? 0.35 : 1; // keep specks faint on paper
 
     const resize = () => {
       w = window.innerWidth;
@@ -103,7 +104,7 @@ export default function BackgroundFX() {
 
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${starRGB}, ${alpha})`;
+        ctx.fillStyle = `rgba(${starRGB}, ${alpha * starAlpha})`;
         ctx.fill();
       }
 
